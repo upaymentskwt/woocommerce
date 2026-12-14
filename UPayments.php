@@ -1195,7 +1195,7 @@ function woocommerceUpaymentsInit() {
                     "src" => "woocommerce",
                 ],
                 "is_whitelabled" => $whitelabled,
-                "language" => $this->upaymentsPaymentLanguage,
+                "language" => $this->upaymentsPaymentLanguage ?? "en",
                 "isSaveCard" => $isSaveCard,
                 "paymentGateway" => ["src" => $src,],
                 "tokens" => [
