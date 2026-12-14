@@ -2,8 +2,8 @@
 /**
  * Plugin Name: UPayments
  * Plugin URI: https://developers.upayments.com/reference/woocommerce
- * Description: UPayments Plugin with Unified payment gateway supporting Old/New design, Save Card, and Multimerchant. Supports Block Checkout, Auto Deduction for Subscriptions, Bookable Products, KFAST.
- * Version: 3.2.4
+ * Description: UPayments Plugin with Unified payment gateway supporting Old/New design, Save Card, and Multimerchant. Supports Block Checkout, Auto Deduction for Subscriptions, Bookable Products, KFAST, Default Checkout Language.
+ * Version: 3.2.5
  * Author: <a href="https://developers.upayments.com/reference/woocommerce" target="_blank">UPayments Company</a>
  * Author URI: https://developers.upayments.com/reference/woocommerce
  * Requires at least: 5.6
@@ -106,6 +106,10 @@ function woocommerceUpaymentsInit() {
             $this->autoDeduction = $this->get_option("enable_subscriptions");
             $this->hmacSignatureKey = $this->get_option("hmac_signature_key");
             $this->upaymentsPaymentLanguage = $this->get_option("upayments_payment_language");
+
+            if (!in_array($this->upaymentsPaymentLanguage, ["en", "ar"], true)) {
+                $this->upaymentsPaymentLanguage = "ar";
+            }
 
             // Load settings and hooks
             $this->init_form_fields();
@@ -1195,7 +1199,7 @@ function woocommerceUpaymentsInit() {
                     "src" => "woocommerce",
                 ],
                 "is_whitelabled" => $whitelabled,
-                "language" => $this->upaymentsPaymentLanguage ?? "en",
+                "language" => $this->upaymentsPaymentLanguage ?? "ar",
                 "isSaveCard" => $isSaveCard,
                 "paymentGateway" => ["src" => $src,],
                 "tokens" => [
