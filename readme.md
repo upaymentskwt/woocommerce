@@ -168,3 +168,6 @@ Supported currency codes are: KWD, SAR, USD, BHD, EUR, OMR, QAR, AED
 
 = 3.2.4 = 
  -Default Checkout Language added
+
+= 3.2.6 = 
+ -Debug Log Issue Resolved

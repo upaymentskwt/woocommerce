@@ -3,7 +3,7 @@
  * Plugin Name: UPayments
  * Plugin URI: https://developers.upayments.com/reference/woocommerce
  * Description: UPayments Plugin with Unified payment gateway supporting Old/New design, Save Card, and Multimerchant. Supports Block Checkout, Auto Deduction for Subscriptions, Bookable Products, KFAST, Default Checkout Language.
- * Version: 3.2.5
+ * Version: 3.2.6
  * Author: <a href="https://developers.upayments.com/reference/woocommerce" target="_blank">UPayments Company</a>
  * Author URI: https://developers.upayments.com/reference/woocommerce
  * Requires at least: 5.6
@@ -935,6 +935,11 @@ function woocommerceUpaymentsInit() {
             $customerUnqToken = '';
             $kFastToken = '';
 
+            $upaymentsLangauge = 'ar';
+            if(isset($this->upaymentsPaymentLanguage) && !empty($this->upaymentsPaymentLanguage)) {
+                $upaymentsLangauge = $this->upaymentsPaymentLanguage;
+            }
+
             foreach ($order->get_items('line_item') as &$item) {
                 $product = false;
                 if(is_object($item) && method_exists($item, 'get_product')){
@@ -1199,7 +1204,7 @@ function woocommerceUpaymentsInit() {
                     "src" => "woocommerce",
                 ],
                 "is_whitelabled" => $whitelabled,
-                "language" => $this->upaymentsPaymentLanguage ?? "ar",
+                "language" => $upaymentsLangauge,
                 "isSaveCard" => $isSaveCard,
                 "paymentGateway" => ["src" => $src,],
                 "tokens" => [
@@ -1919,6 +1924,9 @@ function woocommerceUpaymentsInit() {
         {
             // Retrieve setting dynamically if $this->debug is not set
             $debug_enabled = isset($this->debug) ? $this->debug : $this->get_option('debug');
+            if (str_contains($message, 'UPayments unexpected error payload')) {
+                $debug_enabled = 'yes';
+            }
             
             if (!in_array($debug_enabled, ['yes', '1', 'on', true])) {
                 return;
