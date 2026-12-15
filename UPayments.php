@@ -935,10 +935,6 @@ function woocommerceUpaymentsInit() {
             $customerUnqToken = '';
             $kFastToken = '';
 
-            $settings = get_option("woocommerce_upayments_settings", array()); 
-            unset($settings["upayments_payment_language"]);
-            update_option("woocommerce_upayments_settings", $settings);
-            
             $upaymentsLangauge = 'ar';
             if(isset($this->upaymentsPaymentLanguage) && !empty($this->upaymentsPaymentLanguage)) {
                 $upaymentsLangauge = $this->upaymentsPaymentLanguage;
